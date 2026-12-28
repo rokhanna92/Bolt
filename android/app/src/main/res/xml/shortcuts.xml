@@ -10,7 +10,7 @@
         android:shortcutLongLabel="@string/shortcut_scan_long">
         <intent
             android:action="com.x3kk.bolt.SHORTCUT"
-            android:targetPackage="com.x3kk.bolt"
+            android:targetPackage="com.x3kk.bolt.app"
             android:targetClass="com.x3kk.bolt.MainActivity">
             <extra android:name="shortcut" android:value="scan" />
         </intent>
@@ -23,7 +23,7 @@
         android:shortcutLongLabel="@string/shortcut_workout_long">
         <intent
             android:action="com.x3kk.bolt.SHORTCUT"
-            android:targetPackage="com.x3kk.bolt"
+            android:targetPackage="com.x3kk.bolt.app"
             android:targetClass="com.x3kk.bolt.MainActivity">
             <extra android:name="shortcut" android:value="workout" />
         </intent>
@@ -36,7 +36,7 @@
         android:shortcutLongLabel="@string/shortcut_gym_long">
         <intent
             android:action="com.x3kk.bolt.SHORTCUT"
-            android:targetPackage="com.x3kk.bolt"
+            android:targetPackage="com.x3kk.bolt.app"
             android:targetClass="com.x3kk.bolt.MainActivity">
             <extra android:name="shortcut" android:value="gym" />
         </intent>
