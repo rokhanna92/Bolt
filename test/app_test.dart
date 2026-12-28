@@ -36,6 +36,8 @@ import 'package:bolt/services/notice_board.dart';
 import 'package:bolt/services/updater.dart';
 import 'package:bolt/widgets/common.dart';
 import 'package:bolt/widgets/confetti.dart';
+import 'package:bolt/widgets/motion_view.dart';
+import 'package:bolt/widgets/swap_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -994,6 +996,16 @@ void main() {
     expect(find.text(was), findsOneWidget);
     await tapText(tester, 'Swap exercise');
     expect(find.text('Swap $was'), findsOneWidget);
+    // Not sure what one is: its drawing and videos are a tap away, and closing
+    // them leads back to the list.
+    await tester.tap(find.descendant(of: find.byType(SwapSheet), matching: find.byType(InfoIcon)).first);
+    await settle(tester);
+    expect(find.byType(MotionView), findsOneWidget);
+    expect(find.text('Watch videos on YouTube'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    Navigator.of(tester.element(find.byType(MotionView))).pop();
+    await settle(tester);
+    expect(first.name, was);
     final to = swapOptions(first, c.read(boltProvider.notifier).tr(Account.ownerId)).first.name;
     await tapText(tester, to);
 

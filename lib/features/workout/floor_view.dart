@@ -820,7 +820,14 @@ class _FloorViewState extends State<FloorView> {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          Text(tx(e.name), textAlign: TextAlign.center, style: BoltText.display(22, height: 1.1)),
+                          Tap(
+                            onTap: kHow.containsKey(e.name) ? () => showExerciseSheet(e.name) : null,
+                            child: Text(
+                              tx(e.name),
+                              textAlign: TextAlign.center,
+                              style: BoltText.display(22, height: 1.1),
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           Text(
                             [

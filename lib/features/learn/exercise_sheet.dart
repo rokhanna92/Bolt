@@ -1,29 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/l10n.dart';
 
 import '../../app/router.dart';
 import '../../data/bolt_store.dart';
+import '../../data/how_video.dart';
 import '../../data/lifts.dart';
 import '../../data/seed/learn.dart';
+import '../../data/seed/motions.dart';
 import '../../theme/text_styles.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/box.dart';
 import '../../widgets/common.dart';
+import '../../widgets/motion_view.dart';
 import '../../widgets/tap.dart';
 
-/// How to do an exercise: numbered cues and the common mistake.
+/// How to do an exercise: the move drawn, a video search, numbered cues and
+/// the common mistake.
 class ExerciseSheet extends StatelessWidget {
   const ExerciseSheet({super.key, required this.name});
 
   final String name;
 
+  Future<void> _watch(BoltStore store) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(howVideo(name), mode: LaunchMode.externalApplication);
+    } on PlatformException {
+      // No browser or YouTube app: said below.
+    }
+    if (!opened) store.toast(tx('Could not open YouTube on this phone.'));
+  }
+
   @override
   Widget build(BuildContext context) {
     final h = kHow[name];
     if (h == null) return const SizedBox(height: 120);
+    final motion = kMotions[name];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -54,7 +71,18 @@ class ExerciseSheet extends StatelessWidget {
             );
           },
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
+        if (motion != null) ...[MotionView(motion: motion, name: name), const SizedBox(height: 10)],
+        Consumer(
+          builder: (context, ref, _) => OutlineButton(
+            label: tx('Watch videos on YouTube'),
+            height: 44,
+            radius: 12,
+            fontSize: 13,
+            onTap: () => _watch(ref.read(boltProvider.notifier)),
+          ),
+        ),
+        const SizedBox(height: 18),
         for (var i = 0; i < h.cues.length; i++) ...[
           if (i > 0) const SizedBox(height: 10),
           Row(

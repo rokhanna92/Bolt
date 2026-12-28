@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/actions.dart';
 import '../core/format.dart';
 import '../data/bolt_store.dart';
 import '../data/models/exercise.dart';
@@ -73,6 +74,7 @@ class SwapSheet extends ConsumerWidget {
                     '${o.sets} × ${o.reps}${o.load.isEmpty || o.load == '—' ? '' : ' · ${store.unit(o.load)}'}',
                     style: BoltText.m(11, color: BoltColors.muted),
                   ),
+                  InfoIcon(onTap: () => showExerciseSheet(o.name), size: 26),
                 ],
               ),
             ),

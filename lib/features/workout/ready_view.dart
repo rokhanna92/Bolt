@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../app/actions.dart';
 import '../../core/format.dart';
 import '../../core/units.dart';
 import '../../data/lifts.dart';
 import '../../data/models/exercise.dart';
 import '../../data/models/session.dart';
 import '../../data/rules.dart';
+import '../../data/seed/learn.dart';
 import '../../data/warmup.dart';
 import '../../theme/text_styles.dart';
 import '../../theme/tokens.dart';
@@ -157,23 +159,29 @@ class ReadyView extends StatelessWidget {
                   ],
                 ),
               ),
+              if (kHow.containsKey(e.name))
+                InfoIcon(onTap: () => showExerciseSheet(e.name), color: BoltColors.paperInk),
               const SizedBox(width: 10),
-              if (kg != null)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      weightValue(kg, metric: metric),
-                      style: BoltText.display(26, color: deep),
-                    ),
-                    Text(weightUnit(metric), style: BoltText.m(10, color: BoltColors.paperMuted)),
-                  ],
-                )
-              else
-                Text(
-                  unitLoad(e.load, kg: metric),
-                  style: BoltText.m(12, weight: 700, color: BoltColors.paperMuted),
-                ),
+              // Wide enough for three digits, so the info buttons line up.
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 46),
+                child: kg != null
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            weightValue(kg, metric: metric),
+                            style: BoltText.display(26, color: deep),
+                          ),
+                          Text(weightUnit(metric), style: BoltText.m(10, color: BoltColors.paperMuted)),
+                        ],
+                      )
+                    : Text(
+                        unitLoad(e.load, kg: metric),
+                        textAlign: TextAlign.right,
+                        style: BoltText.m(12, weight: 700, color: BoltColors.paperMuted),
+                      ),
+              ),
             ],
           ),
           // A paired one stays with its partner, so it only comes off.

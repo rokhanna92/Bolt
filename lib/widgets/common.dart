@@ -557,17 +557,18 @@ class CircleIconButton extends StatelessWidget {
 
 /// The neon "i" that opens an exercise's how-to.
 class InfoIcon extends StatelessWidget {
-  const InfoIcon({super.key, required this.onTap, this.size = 28});
+  const InfoIcon({super.key, required this.onTap, this.size = 28, this.color});
 
   final VoidCallback onTap;
   final double size;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => CircleIconButton(
     onTap: onTap,
     size: size,
     label: tx('How to'),
-    child: Text('i', style: BoltText.a(size * .46, weight: 800, color: BoltColors.neon, height: 1)),
+    child: Text('i', style: BoltText.a(size * .46, weight: 800, color: color ?? BoltColors.neon, height: 1)),
   );
 }
 
