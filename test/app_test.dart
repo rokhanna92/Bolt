@@ -1351,6 +1351,36 @@ void main() {
     return data;
   }
 
+  testWidgets('a new phone restores a backup once the key is in', (tester) async {
+    final old = await pumpApp(tester);
+    await onboard(tester, 'On my own', 'Dani Kovač');
+    final file = old.read(boltProvider.notifier).backupText();
+    await unmount(tester);
+
+    String? picked;
+    const channel = MethodChannel('bolt/backup');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (_) async => picked);
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+
+    final c = await pumpApp(tester);
+    expect(find.text('Restore from a backup'), findsNothing);
+    await tapText(tester, 'On my own');
+    expect(find.text('Restore from a backup'), findsNothing);
+    await typeKey(tester, '33333');
+    // Cancelling the picker, or picking something else, stays here.
+    await tapText(tester, 'Restore from a backup');
+    expect(find.text('About you'), findsOneWidget);
+    picked = '{}';
+    await tapText(tester, 'Restore from a backup');
+    expect(find.text('That file is not a Bolt backup.'), findsOneWidget);
+    expect(c.read(boltProvider).account, isNull);
+    picked = file;
+    await tapText(tester, 'Restore from a backup');
+    expect(find.text('Hey Dani'), findsOneWidget);
+    expect(c.read(boltProvider.notifier).backupText(), file);
+    await unmount(tester);
+  });
+
   testWidgets('an update asks for the key again and the admin key opens it', (tester) async {
     final c = await pumpApp(tester, data: await afterUpdate(tester));
     expect(find.text('Type your key'), findsOneWidget);

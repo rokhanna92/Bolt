@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/restore.dart';
 import '../../core/format.dart';
 import '../../data/bolt_store.dart';
 import '../../data/licenses.dart';
@@ -277,6 +278,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _header(_admin ? tx('ADMIN · STEP 1 OF 2') : tx('STEP 1 OF 2'), tx('About you')),
+        const SizedBox(height: 16),
+        // Only past the key, so a backup never opens Bolt on its own.
+        OutlineButton(
+          label: tx('Restore from a backup'),
+          onTap: () => pickBackup(ref.read(boltProvider.notifier)),
+        ),
         FieldLabel(tx('NAME'), top: 22),
         BoltField(controller: _name, hint: tx('Your name'), words: true, onChanged: (_) => setState(() {})),
         if (coach) ...[

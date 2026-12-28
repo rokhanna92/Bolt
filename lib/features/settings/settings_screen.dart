@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/format.dart';
 import '../../core/pwa.dart';
 
+import '../../app/restore.dart';
 import '../../app/share.dart';
 import '../../data/bolt_store.dart';
 import '../../services/backup.dart' if (dart.library.js_interop) '../../web/backup.dart';
@@ -70,16 +71,7 @@ class SettingsScreen extends ConsumerWidget {
       ),
       confirm: tx('Pick backup file'),
     );
-    if (!ok) return;
-    final store = ref.read(boltProvider.notifier);
-    try {
-      final text = await BackupFiles.open();
-      if (text == null) return;
-      final error = store.restore(text);
-      if (error != null) store.toast(error);
-    } catch (_) {
-      store.toast(tx('Could not read that file'));
-    }
+    if (ok) await pickBackup(ref.read(boltProvider.notifier));
   }
 
   void _privacy(BuildContext context) {
